@@ -8,6 +8,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // Получаем и фильтруем данные
     $name = trim($_POST["name"] ?? "");
+    if (!preg_match('/^[а-яА-ЯёЁ\s-]+$/u', $name)){
+        die("Ошибка: имя должно содержать только русские буквы.");
+    }
     $phone = trim($_POST["phone"] ?? "");
     $email = trim($_POST["email"] ?? "");
     $space_type = trim($_POST["space_type"] ?? "");
